@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><!-- PAPER_TITLE --></title>
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM — shared across all paper-explainer pages.
+   Agent: do NOT modify this block. Add per-paper CSS in <style id="paper-css">.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Reset & Variables ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-primary:#0f1117; --bg-card:#1a1d27; --bg-card-alt:#222639;
+  --bg-hover:#2a2d3e; --bg-sidebar:#161922;
+  --text-primary:#e2e8f0; --text-secondary:#8a8fa8; --text-muted:#5a5f78;
+  --accent:#6c8cff; --accent-dim:rgba(108,140,255,.12);
+  --accent-green:#4ade80; --accent-yellow:#facc15; --accent-red:#f87171;
+  --border:#2a2d3a; --radius:8px;
+  --sidebar-w:260px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg-primary);color:var(--text-primary);
+  line-height:1.7;font-size:16px;
+}
+
+/* ── Progress Bar ──────────────────────────────────────────────── */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:1000;transition:width .15s}
+
+/* ── Sidebar ───────────────────────────────────────────────────── */
+#sidebar{
+  position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;
+  background:var(--bg-sidebar);border-right:1px solid var(--border);
+  padding:1.5rem 0;overflow-y:auto;z-index:100;
+  transition:transform .3s;
+}
+#sidebar h2{font-size:.85rem;color:var(--text-muted);padding:0 1.2rem;margin-bottom:.8rem;letter-spacing:.08em;text-transform:uppercase}
+#sidebar a{
+  display:block;padding:.45rem 1.2rem;color:var(--text-secondary);
+  text-decoration:none;font-size:.9rem;border-left:3px solid transparent;
+  transition:all .15s;
+}
+#sidebar a:hover{color:var(--text-primary);background:var(--bg-hover)}
+#sidebar a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-dim)}
+#nav-toggle{
+  display:none;position:fixed;top:12px;left:12px;z-index:200;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:6px;
+  color:var(--text-primary);padding:6px 10px;cursor:pointer;font-size:1.1rem;
+}
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  #nav-toggle{display:block}
+  main{margin-left:0!important}
+}
+
+/* ── Main Content ──────────────────────────────────────────────── */
+main{margin-left:var(--sidebar-w);padding:2rem 2.5rem 4rem;max-width:900px}
+
+/* ── Header ────────────────────────────────────────────────────── */
+.paper-header{margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.paper-header h1{font-size:1.8rem;line-height:1.3;margin-bottom:.4rem}
+.paper-header .meta{color:var(--text-secondary);font-size:.85rem;margin-bottom:.8rem}
+.paper-header .elevator{
+  font-size:1.05rem;color:var(--accent);padding:.8rem 1rem;
+  background:var(--accent-dim);border-radius:var(--radius);border-left:3px solid var(--accent);
+}
+
+/* ── Sections ──────────────────────────────────────────────────── */
+section{margin-bottom:2.5rem}
+section>h2{font-size:1.4rem;margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+section>h3{font-size:1.15rem;margin:1.5rem 0 .6rem;color:var(--accent)}
+section>h4{font-size:1rem;margin:1.2rem 0 .4rem}
+
+/* ── Card ──────────────────────────────────────────────────────── */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin:.8rem 0}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:.8rem 0}
+.card .badge{
+  display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:10px;
+  font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem;
+}
+.badge-blue{background:rgba(108,140,255,.2);color:var(--accent)}
+.badge-green{background:rgba(74,222,128,.2);color:var(--accent-green)}
+.badge-yellow{background:rgba(250,204,21,.2);color:var(--accent-yellow)}
+.badge-red{background:rgba(248,113,113,.2);color:var(--accent-red)}
+
+/* ── Callout ───────────────────────────────────────────────────── */
+.callout{padding:1rem 1.2rem;border-radius:var(--radius);margin:.8rem 0;border-left:3px solid}
+.callout-info{background:var(--accent-dim);border-color:var(--accent)}
+.callout-tip{background:rgba(74,222,128,.08);border-color:var(--accent-green)}
+.callout-warn{background:rgba(250,204,21,.08);border-color:var(--accent-yellow)}
+.callout-context{background:var(--bg-card);border-color:var(--text-muted);font-size:.92rem;color:var(--text-secondary)}
+
+/* ── Collapsible ───────────────────────────────────────────────── */
+.collapsible{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);margin:.6rem 0;overflow:hidden}
+.collapsible-header{
+  padding:.8rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  font-weight:600;user-select:none;transition:background .15s;
+}
+.collapsible-header:hover{background:var(--bg-hover)}
+.collapsible-header::after{content:'▸';transition:transform .2s;font-size:.85rem;color:var(--text-muted)}
+.collapsible.open .collapsible-header::after{transform:rotate(90deg)}
+.collapsible-body{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+.collapsible.open .collapsible-body{max-height:5000px;padding:.4rem 1.2rem 1rem}
+
+/* ── Stepper ───────────────────────────────────────────────────── */
+.stepper{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin:.8rem 0}
+.stepper-progress{display:flex;gap:4px;margin-bottom:1rem}
+.stepper-progress .dot{
+  flex:1;height:4px;border-radius:2px;background:var(--border);transition:background .2s;
+}
+.stepper-progress .dot.active{background:var(--accent)}
+.stepper-progress .dot.done{background:var(--accent-green)}
+.step-panel{display:none}
+.step-panel.active{display:block}
+.stepper-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)}
+.stepper-nav button{
+  background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);
+  padding:6px 16px;border-radius:6px;cursor:pointer;font-size:.85rem;transition:background .15s;
+}
+.stepper-nav button:hover{background:var(--accent);color:var(--bg-primary)}
+.stepper-nav button:disabled{opacity:.3;cursor:default;background:var(--accent-dim);color:var(--accent)}
+.stepper-nav .step-label{font-size:.85rem;color:var(--text-secondary)}
+
+/* ── Tabs ──────────────────────────────────────────────────────── */
+.tabs{margin:.8rem 0}
+.tab-bar{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:1rem}
+.tab-bar button{
+  padding:.5rem 1rem;background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--text-secondary);cursor:pointer;font-size:.9rem;transition:all .15s;
+}
+.tab-bar button:hover{color:var(--text-primary)}
+.tab-bar button.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── Figure ────────────────────────────────────────────────────── */
+.paper-figure{margin:1.5rem 0;text-align:center}
+.paper-figure img{max-width:100%;border-radius:var(--radius);cursor:pointer;transition:transform .2s}
+.paper-figure img:hover{transform:scale(1.02)}
+.paper-figure figcaption{margin-top:.5rem;font-size:.9rem;color:var(--text-secondary)}
+.fig-label{font-weight:600;color:var(--accent)}
+
+/* ── Table ─────────────────────────────────────────────────────── */
+.table-container{margin:1.5rem 0}
+.table-caption{margin-bottom:.5rem;font-size:.9rem;color:var(--text-secondary)}
+.tab-label{font-weight:600;color:var(--accent)}
+.table-scroll{overflow-x:auto;border-radius:var(--radius)}
+.paper-table{width:100%;border-collapse:collapse;background:var(--bg-card);font-size:.9rem}
+.paper-table th{position:sticky;top:0;background:var(--accent);color:var(--bg-primary);padding:.6rem .8rem;text-align:left;font-weight:600}
+.paper-table td{padding:.5rem .8rem;border-bottom:1px solid var(--border)}
+.paper-table tbody tr:nth-child(even){background:var(--bg-card-alt)}
+.paper-table tbody tr:hover{background:var(--bg-hover)}
+.paper-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.paper-table td.best{font-weight:700;color:var(--accent)}
+
+/* ── Lightbox ──────────────────────────────────────────────────── */
+.lightbox{
+  position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;animation:fadeIn .15s;
+}
+.lightbox img{max-width:92vw;max-height:90vh;border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── Quiz ──────────────────────────────────────────────────────── */
+.quiz-question{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin:.8rem 0}
+.quiz-question h4{margin-bottom:.8rem}
+.quiz-options label{display:block;padding:.4rem .6rem;margin:.3rem 0;border-radius:6px;cursor:pointer;transition:background .15s}
+.quiz-options label:hover{background:var(--bg-hover)}
+.quiz-options input[type="radio"]{margin-right:.5rem}
+.quiz-feedback{margin-top:.8rem;padding:.8rem;border-radius:6px;display:none}
+.quiz-feedback.correct{background:rgba(74,222,128,.12);border:1px solid var(--accent-green);color:var(--accent-green)}
+.quiz-feedback.wrong{background:rgba(248,113,113,.12);border:1px solid var(--accent-red);color:var(--accent-red)}
+.quiz-submit{margin-top:.6rem;background:var(--accent);color:var(--bg-primary);border:none;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:.85rem}
+.quiz-hint-btn{background:none;border:1px solid var(--text-muted);color:var(--text-secondary);padding:4px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;margin-top:.5rem}
+.quiz-hint,.quiz-answer{margin-top:.6rem;padding:.8rem;background:var(--bg-card-alt);border-radius:6px;display:none}
+
+/* ── Tooltip ───────────────────────────────────────────────────── */
+.tooltip{position:relative;border-bottom:1px dashed var(--accent);cursor:help;color:var(--accent)}
+.tooltip:hover::after{
+  content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  background:var(--bg-card);color:var(--text-primary);padding:6px 10px;border-radius:6px;
+  font-size:.8rem;white-space:pre-line;max-width:300px;border:1px solid var(--border);
+  z-index:50;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.3);
+}
+
+/* ── Inline Code & Keyword ─────────────────────────────────────── */
+code{background:var(--bg-card-alt);padding:2px 6px;border-radius:4px;font-size:.88em}
+.keyword{color:var(--accent);font-weight:600}
+.code-block{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;overflow-x:auto;font-family:monospace;font-size:.85rem;line-height:1.5;margin:.8rem 0}
+
+/* ── Equation ──────────────────────────────────────────────────── */
+.equation{text-align:center;padding:.8rem;margin:.6rem 0;font-size:1.1rem;color:var(--text-primary)}
+
+/* ── Utility ───────────────────────────────────────────────────── */
+.text-muted{color:var(--text-secondary)}
+.text-accent{color:var(--accent)}
+.mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.mb-1{margin-bottom:.5rem}.mb-2{margin-bottom:1rem}
+
+/* ── Agent Badge ──────────────────────────────────────────────── */
+.agent-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.75rem;color:var(--text-muted);
+  padding:4px 10px;border:1px solid var(--border);border-radius:12px;
+  background:var(--bg-card);margin-bottom:.6rem;
+}
+.agent-badge .sep{color:var(--border)}
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     Per-paper custom CSS — Agent: add any paper-specific styles here.
+     Use this for custom SVG diagrams, unique layouts, or overrides.
+     ═══════════════════════════════════════════════════════════════ -->
+<style id="paper-css">
+/* Agent: add per-paper styles here if needed */
+</style>
+
+</head>
+<body>
+
+<!-- ── Progress Bar ────────────────────────────────────────────── -->
+<div id="progress" style="width:0%"></div>
+
+<!-- ── Mobile Nav Toggle ───────────────────────────────────────── -->
+<button id="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+<!-- ── Sidebar (auto-generated from sections) ──────────────────── -->
+<nav id="sidebar">
+  <h2>目录</h2>
+  <!-- JS auto-populates from <section data-nav="..."> -->
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════════
+     CONTENT — Agent: write all content below.
+
+     Instructions:
+     - Start with a <header class="paper-header"> for the paper title
+     - Add <section id="..." data-nav="显示名称"> for each major section
+       → sidebar navigation is auto-generated from data-nav attributes
+     - Use any combination of the components below (all are opt-in):
+
+     COMPONENTS REFERENCE (see CSS above for class names):
+
+     ┌─ Layout ──────────────────────────────────────────────────┐
+     │ .card          — styled container                         │
+     │ .card-grid     — responsive grid of cards                 │
+     │ .callout-info  — blue info box with left border           │
+     │ .callout-tip   — green tip box                            │
+     │ .callout-warn  — yellow warning box                       │
+     │ .callout-context — muted context reminder (for sub-algo)  │
+     │ .badge-blue/green/yellow/red — colored label on card      │
+     └──────────────────────────────────────────────────────────┘
+
+     ┌─ Interactive ─────────────────────────────────────────────┐
+     │ .collapsible   — click to expand/collapse                 │
+     │   └ .collapsible-header + .collapsible-body               │
+     │ .stepper       — prev/next step walkthrough               │
+     │   └ .step-panel (N panels, JS handles navigation)         │
+     │ .tabs          — tabbed content switcher                  │
+     │   └ .tab-bar > button + .tab-panel (data-tab matching)    │
+     │ .tooltip       — hover definition (data-tip="...")        │
+     └──────────────────────────────────────────────────────────┘
+
+     ┌─ Media ───────────────────────────────────────────────────┐
+     │ .paper-figure  — <figure> with img + figcaption           │
+     │   └ img click → lightbox zoom (auto-initialized)          │
+     │ .table-container > .table-scroll > .paper-table           │
+     │   └ th sticky, tr:hover, td.best highlight                │
+     │ .code-block    — monospace code display                   │
+     │ .equation      — centered math formula                    │
+     └──────────────────────────────────────────────────────────┘
+
+     ┌─ Quiz ────────────────────────────────────────────────────┐
+     │ .quiz-question — MC: radio options + submit + feedback    │
+     │   └ data-correct="B" on .quiz-question                    │
+     │ .quiz-question — open-ended: hint btn + answer reveal     │
+     │   └ .quiz-hint-btn + .quiz-hint + .quiz-answer            │
+     └──────────────────────────────────────────────────────────┘
+
+     Agent: you are free to add inline <svg>, custom <div> layouts,
+     animated diagrams, or any HTML. The design system provides
+     the visual foundation — it does not restrict what you can build.
+     ════════════════════════════════════════════════════════════ -->
+
+<main>
+<!-- PAPER_CONTENT -->
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT — auto-initializes all interactive components.
+     Agent: do NOT modify. Add per-paper JS in <script id="paper-js">.
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+(function(){
+  /* ── Progress Bar ──────────────────────────────────────────── */
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+    document.getElementById('progress').style.width=pct+'%';
+  });
+
+  /* ── Sidebar Auto-Build ────────────────────────────────────── */
+  const sidebar=document.getElementById('sidebar');
+  document.querySelectorAll('section[data-nav]').forEach(sec=>{
+    const a=document.createElement('a');
+    a.href='#'+sec.id;
+    a.textContent=sec.dataset.nav;
+    sidebar.appendChild(a);
+  });
+
+  /* ── Sidebar Active Tracking ───────────────────────────────── */
+  const navLinks=[...sidebar.querySelectorAll('a')];
+  const sections=[...document.querySelectorAll('section[data-nav]')];
+  function updateNav(){
+    let cur='';
+    sections.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
+    navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+  }
+  window.addEventListener('scroll',updateNav);
+  updateNav();
+
+  /* ── Mobile Nav Toggle ─────────────────────────────────────── */
+  document.getElementById('nav-toggle').addEventListener('click',()=>{
+    sidebar.classList.toggle('open');
+  });
+
+  /* ── Collapsibles ──────────────────────────────────────────── */
+  document.querySelectorAll('.collapsible-header').forEach(h=>{
+    h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+  });
+
+  /* ── Steppers ──────────────────────────────────────────────── */
+  document.querySelectorAll('.stepper').forEach(stepper=>{
+    const panels=[...stepper.querySelectorAll('.step-panel')];
+    if(!panels.length)return;
+    let cur=0;
+
+    // Build progress dots + nav
+    const progBar=document.createElement('div');progBar.className='stepper-progress';
+    panels.forEach(()=>{const d=document.createElement('div');d.className='dot';progBar.appendChild(d)});
+    stepper.insertBefore(progBar,panels[0]);
+
+    const nav=document.createElement('div');nav.className='stepper-nav';
+    const prev=document.createElement('button');prev.textContent='← 上一步';
+    const label=document.createElement('span');label.className='step-label';
+    const next=document.createElement('button');next.textContent='下一步 →';
+    nav.append(prev,label,next);
+    stepper.appendChild(nav);
+
+    function show(i){
+      cur=i;
+      panels.forEach((p,j)=>{p.classList.toggle('active',j===i)});
+      [...progBar.children].forEach((d,j)=>{
+        d.className='dot'+(j<i?' done':'')+(j===i?' active':'');
+      });
+      label.textContent=`步骤 ${i+1} / ${panels.length}`;
+      prev.disabled=i===0;
+      next.disabled=i===panels.length-1;
+    }
+    prev.addEventListener('click',()=>{if(cur>0)show(cur-1)});
+    next.addEventListener('click',()=>{if(cur<panels.length-1)show(cur+1)});
+    show(0);
+  });
+
+  /* ── Tabs ──────────────────────────────────────────────────── */
+  document.querySelectorAll('.tabs').forEach(tabs=>{
+    const btns=[...tabs.querySelectorAll('.tab-bar button')];
+    const panels=[...tabs.querySelectorAll('.tab-panel')];
+    btns.forEach((btn,i)=>{
+      btn.addEventListener('click',()=>{
+        btns.forEach(b=>b.classList.remove('active'));
+        panels.forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        panels[i].classList.add('active');
+      });
+    });
+    if(btns.length)btns[0].click();
+  });
+
+  /* ── Lightbox ──────────────────────────────────────────────── */
+  document.addEventListener('click',e=>{
+    const img=e.target.closest('.paper-figure img');
+    if(!img)return;
+    const lb=document.createElement('div');lb.className='lightbox';
+    lb.innerHTML=`<img src="${img.src}" alt="${img.alt||''}">`;
+    lb.addEventListener('click',()=>lb.remove());
+    document.addEventListener('keydown',function esc(ev){if(ev.key==='Escape'){lb.remove();document.removeEventListener('keydown',esc)}});
+    document.body.appendChild(lb);
+  });
+
+  /* ── Quiz: Multiple Choice ─────────────────────────────────── */
+  document.querySelectorAll('.quiz-submit').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const q=btn.closest('.quiz-question');
+      const correct=q.dataset.correct;
+      if(!correct)return; // open-ended question, no auto-grading
+      const selected=q.querySelector('input[type="radio"]:checked');
+      const fb=q.querySelector('.quiz-feedback');
+      if(!selected){fb.textContent='请先选择一个答案';fb.className='quiz-feedback wrong';fb.style.display='block';return}
+      const isCorrect=selected.value===correct;
+      fb.className='quiz-feedback '+(isCorrect?'correct':'wrong');
+      const explanation=q.dataset.explanation||'';
+      fb.innerHTML=isCorrect
+        ?'✓ 正确！'+(explanation?' '+explanation:'')
+        :'✗ 不正确。'+(explanation?' '+explanation:'');
+      fb.style.display='block';
+    });
+  });
+
+  /* ── Quiz: Hint & Answer Toggle ────────────────────────────── */
+  document.querySelectorAll('.quiz-hint-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const q=btn.closest('.quiz-question');
+      const target=btn.dataset.show; // 'hint' or 'answer'
+      const el=q.querySelector('.quiz-'+(target||'hint'));
+      if(el)el.style.display=el.style.display==='block'?'none':'block';
+    });
+  });
+})();
+</script>
+
+<!-- Per-paper custom JS — Agent: add any paper-specific scripts here.
+     Examples: animated SVG, custom visualizations, interactive demos. -->
+<script id="paper-js">
+/* Agent: add per-paper scripts here if needed */
+</script>
+
+</body>
+</html>
